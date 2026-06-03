@@ -4,8 +4,10 @@ MarketLab is a fake-money prediction market app for the Cursor workshop.
 
 ## Setup
 
-Clone the repo, open a terminal in the project folder, and run the setup script
-for your operating system.
+Clone this repo, open it in Cursor, and ask Cursor to set up the project using
+this README.
+
+Run the setup command for your operating system from Cursor's terminal.
 
 ### macOS / Linux
 
@@ -15,29 +17,21 @@ bash ./scripts/unix-setup.sh
 
 ### Windows
 
-Open PowerShell and run this command first:
-
 ```powershell
 pwsh -ExecutionPolicy Bypass -File .\scripts\windows-setup.ps1
 ```
 
-If Windows says `pwsh` is not recognized, run this command instead:
+If `pwsh` is not available, run the same script with Windows PowerShell:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\windows-setup.ps1
 ```
 
-After the script finishes, open a new terminal window before running the
-remaining commands. The setup script adds mise activation to your shell so the
-tools pinned in `mise.toml` are available through normal `task ...` commands.
+The setup script installs the pinned tools, installs dependencies, creates
+`.env.local`, and installs the pre-commit hook.
 
-If a new PowerShell window still reports that `task` is not recognized, your
-execution policy is likely blocking the PowerShell profile that activates mise.
-Allow it once for your user, then open a new window:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
-```
+After setup finishes, open a new Cursor terminal. If the workshop provides
+Supabase values, add them to `.env.local`.
 
 ## Run
 
@@ -46,29 +40,3 @@ task dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
-
-## Useful Commands
-
-```bash
-task verify
-task --list
-```
-
-## Tool Troubleshooting
-
-If `task` is missing, the current shell probably has not loaded mise yet. Open
-a new terminal, or activate mise in the current shell:
-
-```powershell
-(& mise activate pwsh) | Out-String | Invoke-Expression
-task dev
-```
-
-On macOS or Linux:
-
-```bash
-eval "$(mise activate bash)"
-task dev
-```
-
-Use `mise activate zsh` instead if your shell is zsh.
